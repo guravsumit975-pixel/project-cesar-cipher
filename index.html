@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar Cipher · modern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="heading-container">
+            <h1>CAESAR CIPHER</h1>
+        </div>
+        <div id="main-container">
+            <!-- controls card -->
+            <div class="box">
+                <div class="heading"><h2>⚙ Controls</h2></div>
+                <form id="controls">
+                    <div class="row">
+                        <div>
+                            <input type="radio" name="code" id="encode" value="encode" checked="checked">
+                            <label for="encode">Encode</label>
+                        </div>
+                        <div>
+                            <input type="radio" name="code" id="decode" value="decode">
+                            <label for="decode">Decode</label>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <span>Processing</span>
+                            <select name="encoding-type" id="encoding-type">
+                                <option value="simple">Simple</option>
+                                <option value="hash">Hashing</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <label class="salt-toggle" for="use-salt">
+                                <input type="checkbox" name="use-salt" id="use-salt" checked>
+                                <span>Use salt</span>
+                            </label>
+                        </div>
+                        <div>
+                            <span>Salt</span>
+                            <input type="text" name="salt" id="salt-input" maxlength="8" size="8" value="" placeholder="Generated automatically" readonly aria-label="Generated salt">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <span>Shift</span>
+                            <input type="text" name="shift" id="shift-input" maxlength="4" size="4" value="3">
+                        </div>
+                        <div>
+                            <span>Modulo</span>
+                            <input type="text" name="mod" id="mod-input" maxlength="4" size="4" value="36">
+                        </div>
+                    </div>
+
+                    <div class="column">
+                        <div><span>🔤 ALPHABET</span></div>
+                        <div>
+                            <input type="text" name="alphabet" id="alphabet-input" value="abcdefghijklmnopqrstuvwxyz0123456789">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <span>Letter case</span>
+                            <select name="letter-case" id="letter-case">
+                                <option value="1">Maintain</option>
+                                <option value="2">Lower</option>
+                                <option value="3">Upper</option>
+                            </select>
+                        </div>
+                        <div>
+                            <span>Foreign chars</span>
+                            <select name="foreign-chars" id="foreign-chars">
+                                <option value="1">Remove</option>
+                                <option value="2">Ignore</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit">Submit</button>
+                </form>
+            </div>
+
+            <!-- input card -->
+            <div class="box">
+                <div class="heading"><h2 id="heading-input">Plaintext</h2></div>
+                <textarea placeholder="Enter text here …" rows="6" id="input-text"></textarea>
+                <div id="status"></div>
+            </div>
+
+            <!-- output card -->
+            <div class="box">
+                <div class="heading"><h2 id="heading-output">Ciphertext</h2></div>
+                <textarea readonly placeholder="Output will appear here" rows="6" id="output-text"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <script src="caesar.js"></script>
+</body>
+</html>
